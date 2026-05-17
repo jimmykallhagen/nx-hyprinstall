@@ -9,7 +9,7 @@
 
 ---
 ## nx-hyprinstall
-**handles the entire hypr*-frozen stack:**
+__handles the entire hypr*-frozen stack:__
   - Downloading packages from aur
   - Installing dependencies and updating
   - Compiling and installing the entire hypr*-frozen stack in the correct order
