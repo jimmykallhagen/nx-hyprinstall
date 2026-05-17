@@ -44,10 +44,10 @@ __handles the entire hypr*-frozen stack:__
 ```Fish
 nx-hyprinstall
 
-########################################################
- #                 Nordix - Ygddrasil                 #
- # Installer for the frozen Hyprland stack Pree LUA #
-########################################################
+#######################################################
+ #                 Nordix - Ygddrasil                #
+ # Installer for the frozen Hyprland stack Pree LUA  #
+#######################################################
 
 #======================================================#
 # Install the Hyprland stack in correct order:
