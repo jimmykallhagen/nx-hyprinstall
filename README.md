@@ -13,7 +13,7 @@ __handles the entire hypr*-frozen stack:__
   - Downloading packages from aur
   - Installing dependencies and updating
   - Compiling and installing the entire hypr*-frozen stack in the correct order
-  - Handles overwriting any old hyprland files that for some reason always remain and create conflicts even after deleting the packages
+  - Handles overwriting any old hyprland files that for some reason always remain and create conflicts even after deleting the hyprland's packages
 
 ---
 
