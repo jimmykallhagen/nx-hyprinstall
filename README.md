@@ -1,13 +1,11 @@
+#    Installer for the frozen Hyprland stack "Pree LUA"
+
 ---
 **Author:** Jimmy Källhagen  
 **Project:** [Nordix](https://github.com/jimmykallhagen/Nordix)  
 **Nordix Desktop Environment** Yggdrasil
 **License:** SPDX-License-Identifier: GPL-3.0-or-later
 ---
-
-# _**#======================================================#**_
-#    Installer for the frozen Hyprland stack "Pree LUA"
-# _**#======================================================#_**
 
 ---
 ## nx-hyprinstall
