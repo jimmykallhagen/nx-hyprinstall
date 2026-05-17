@@ -19,15 +19,15 @@ __handles the entire hypr*-frozen stack:__
 
  **the Hyprland stack order:**
 
-   *  1 hyprland-protocols-frozen
-   *  2 hyprutils-frozen
-   *  3 hyprlang-frozen
-   *  4 hyprwayland-scanner-frozen
-   *  5 xdg-desktop-portal-hyprland-frozen
-   *  6 aquamarine-frozen
-   *  7 hyprgraphics-frozen
-   *  8 hyprwire-frozen
-   *  9 hyprtoolkit-frozen
+   *  1  hyprland-protocols-frozen
+   *  2  hyprutils-frozen
+   *  3  hyprlang-frozen
+   *  4  hyprwayland-scanner-frozen
+   *  5  xdg-desktop-portal-hyprland-frozen
+   *  6  aquamarine-frozen
+   *  7  hyprgraphics-frozen
+   *  8  hyprwire-frozen
+   *  9  hyprtoolkit-frozen
    * 10 hyprcursor-frozen
    * 11 hyprland-qt-support-frozen
    * 12 hyprpolkitagent-frozen
