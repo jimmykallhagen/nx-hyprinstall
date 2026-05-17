@@ -1,0 +1,415 @@
+#!/bin/bash
+##================================================##
+ # SPDX-License-Identifier: GPL-3.0-or-later      #
+ # Copyright (c) 2025- The Nordix Authors         #
+ # Part of Yggdrasil - Nordix desktop environment #
+##================================================##
+
+INFO() {
+echo "
+########################################################
+ #                 Nordix - Ygddrasil                 #
+ # Installer for the frozen Hyprland stack "Pree LUA" #
+########################################################
+
+#======================================================#
+# Install the Hyprland stack in correct order:
+
+   *  1 hyprland-protocols-frozen
+   *  2 hyprutils-frozen
+   *  3 hyprlang-frozen
+   *  4 hyprwayland-scanner-frozen
+   *  5 xdg-desktop-portal-hyprland-frozen
+   *  6 aquamarine-frozen 
+   *  7 hyprgraphics-frozen
+   *  8 hyprwire-frozen
+   *  9 hyprtoolkit-frozen
+   * 10 hyprcursor-frozen 
+   * 11 hyprland-qt-support-frozen
+   * 12 hyprpolkitagent-frozen
+   * 13 hypridle-frozen
+   * 14 hyprlock-frozen
+   * 15 hyprland-guiutils-frozen
+   * 16 hyprland-frozen
+   * 17 hyprpicker-frozen
+
+# For usage type:   
+    
+     nx-hyprinstall -h or --help 
+
+#======================================================#"
+}
+
+HELP() {
+    cat << EOF
+usage: nx-hyprinstall [options]
+
+options:
+    -h/--help          :help
+    -d                 :Install dependencies
+    -c                 :Clone the hypr*-frozen git repos
+    -i                 :Install the cloned repo's - Compile
+    -a                 :All - Automatic install
+EOF
+}
+
+#================================#=====================#
+#    * Prepare Dependencies *    #
+#================================#
+
+PREPARE_DEPENDENCIES() {
+   
+    sudo pacman -Syyu --noconfirm
+    echo "Update done"
+
+    sleep 0.5
+
+    echo "Start to install necessary dependencies"
+    sudo pacman -Sy --disable-download-timeout --noconfirm --needed \
+        gcc-libs glibc libdisplay-info libdrm libglvnd \
+        libinput mesa opengl-driver pixman pugixml seatd \
+        systemd-libs wayland wayland-protocols \
+        cmake git ninja libinih libpipewire \
+        mesa qt6-base qt6-wayland sdbus-cpp \
+        xdg-desktop-portal scdoc cairo librsvg \
+        libzip tomlplusplus file libgl \
+        libjpeg libjxl libpng libwebp pango \
+        'sdbus-cpp>=2.0.0' systemd wayland glib2 \
+        glslang lcms2 libliftoff libx11 libxcb \
+        libxcomposite libxcursor libxfixes libxkbcommon \
+        libxrender lua muparser polkit re2 util-linux-libs \
+        xcb-proto xcb-util xcb-util-errors xcb-util-image \
+        xcb-util-keysyms xcb-util-renderutil xcb-util-wm \
+        xorg-xwayland glaze python xorgproto 'qt6-wayland>=6.6.0' \
+        pam libjpeg-turbo meson polkit-qt6 egl-gbm \
+        libffi gtest --overwrite "*" 
+       
+    echo "Dependencies installed"
+}
+
+#==================#===================================#
+# * Git - Clone  * #
+#==================#
+
+
+GIT_CLONE_WITH_RETRY() {
+    local repo_url="$1"
+    local repo_name=$(basename "$repo_url" .git)
+    local max_attempts=3
+    local attempt=1
+    
+    while [ $attempt -le $max_attempts ]; do
+        echo "Attempt $attempt/$max_attempts: Cloning $repo_name"
+        
+        if git clone "$repo_url" 2>/dev/null; then
+            echo "✓ $repo_name - Clone successful"
+            return 0
+        else
+            echo "✗ $repo_name - Clone failed (attempt $attempt)"
+            if [ $attempt -lt $max_attempts ]; then
+                echo "Waiting 2 seconds before retry..."
+                sleep 2
+            fi
+            ((attempt++))
+        fi
+    done
+    
+    echo "⚠️  $repo_name - Failed after $max_attempts attempts"
+    
+    while true; do
+        read -p "Try manual clone for '$repo_name'? (y/n): " manual_choice
+        case $manual_choice in
+            [Yy]*)
+                echo "Attempting manual clone of $repo_name"
+                echo "Running: git clone $repo_url"
+                if git clone "$repo_url"; then
+                    echo "✓ $repo_name - Manual clone successful"
+                    return 0
+                else
+                    echo "✗ $repo_name - Manual clone also failed"
+                    read -p "Continue with next repo or abort? (c=continue/a=abort): " continue_choice
+                    case $continue_choice in
+                        [Cc]*) return 1 ;;
+                        [Aa]*) echo "Installation aborted"; exit 1 ;;
+                        *) echo "Continuing with next repo"; return 1 ;;
+                    esac
+                fi
+                ;;
+            [Nn]*)
+                read -p "Abort installation? (y/n): " abort_choice
+                case $abort_choice in
+                    [Yy]*) echo "Installation aborted"; exit 1 ;;
+                    [Nn]*) echo "Continuing with next repo"; return 1 ;;
+                    *) echo "Continuing with next repo"; return 1 ;;
+                esac
+                ;;
+            *)
+                echo "Invalid choice, please enter 'y' or 'n'"
+                ;;
+        esac
+    done
+}
+
+GIT_CLONE() {
+
+ # 0
+	     echo "Create build dir /tmp/hyprland-install"
+          mkdir -p /tmp/hyprland-install
+sleep 1.5
+          cd /tmp/hyprland-install
+             echo "Build dir is created"
+sleep 1.5
+
+ # 1
+   echo "Clone - hyprland-protocols-frozen"
+ GIT_CLONE_WITH_RETRY https://aur.archlinux.org/hyprland-protocols-frozen.git 
+   echo "Clone - hyprland-protocols-frozen - Done"
+
+ # 2
+   echo "Clone - hyprutils-frozen" 
+ GIT_CLONE_WITH_RETRY https://aur.archlinux.org/hyprutils-frozen.git 
+   echo "Clone - hyprutils-frozen - Done" 
+
+ # 3 
+   echo "Clone hyprlang-frozen"
+ GIT_CLONE_WITH_RETRY https://aur.archlinux.org/hyprlang-frozen.git 
+   echo "Clone hyprlang-frozen - Done"
+
+ # 4 
+   echo "Clone hyprwayland-scanner-frozen"
+ GIT_CLONE_WITH_RETRY https://aur.archlinux.org/hyprwayland-scanner-frozen.git 
+   echo "Clone hyprwayland-scanner-frozen - Done"
+
+ # 5
+   echo "Clone xdg-desktop-portal-hyprland-frozen"
+ GIT_CLONE_WITH_RETRY https://aur.archlinux.org/xdg-desktop-portal-hyprland-frozen.git
+   echo "Clone xdg-desktop-portal-hyprland-frozen - Done"
+ 
+ # 6 
+   echo "Clone aquamarine-frozen"
+ GIT_CLONE_WITH_RETRY https://aur.archlinux.org/aquamarine-frozen.git 
+   echo "Clone aquamarine-frozen - Done"
+ 
+ # 7 
+   echo "Clone hyprgraphics-frozen"
+ GIT_CLONE_WITH_RETRY https://aur.archlinux.org/hyprgraphics-frozen.git
+   echo "Clone hyprgraphics-frozen - Done"
+
+ # 8 
+   echo "Clone hyprwire-frozen"
+ GIT_CLONE_WITH_RETRY https://aur.archlinux.org/hyprwire-frozen.git 
+   echo "Clone hyprwire-frozen - Done"
+
+ # 9
+   echo "Clone hyprtoolkit-frozen"
+ GIT_CLONE_WITH_RETRY https://aur.archlinux.org/hyprtoolkit-frozen.git 
+   echo "Clone hyprtoolkit-frozen - Done"
+
+ # 10 
+   echo "Clone hyprcursor-frozen"
+ GIT_CLONE_WITH_RETRY https://aur.archlinux.org/hyprcursor-frozen.git 
+   echo "Clone hyprcursor-frozen - Done"
+
+ # 11 
+   echo "Clone hyprland-qt-support-frozen"
+ GIT_CLONE_WITH_RETRY https://aur.archlinux.org/hyprland-qt-support-frozen.git 
+   echo "Clone hyprland-qt-support-frozen - Done"
+
+ # 12
+   echo "Clone hyprpolkitagent-frozen"
+ GIT_CLONE_WITH_RETRY https://aur.archlinux.org/hyprpolkitagent-frozen.git 
+   echo "Clone hyprpolkitagent-frozen - Done"
+ 
+ # 13 
+   echo "Clone hypridle-frozen"
+ GIT_CLONE_WITH_RETRY https://aur.archlinux.org/hypridle-frozen.git 
+   echo "Clone hypridle-frozen - Done"
+ 
+ # 14
+   echo "Clone hyprlock-frozen"
+ GIT_CLONE_WITH_RETRY https://aur.archlinux.org/hyprlock-frozen.git 
+   echo "Clone hyprlock-frozen - Done"
+
+ # 15
+   echo "Clone hyprland-guiutils-frozen"
+ GIT_CLONE_WITH_RETRY https://aur.archlinux.org/hyprland-guiutils-frozen.git 
+   echo "Clone hyprland-guiutils-frozen - Done"
+
+ # 16
+   echo "Clone hyprland-frozen"
+ GIT_CLONE_WITH_RETRY https://aur.archlinux.org/hyprland-frozen.git 
+   echo "Clone hyprland-frozen - Done"
+
+ # 17 
+   echo "Clone hyprpicker-frozen"
+ GIT_CLONE_WITH_RETRY https://aur.archlinux.org/hyprpicker-frozen.git 
+   echo "Clone hyprpicker-frozen - Done"
+}
+
+#==============#=======================================#
+# * Install  * #
+#==============#
+
+INSTALL() {
+# 1
+    echo "Install: 1 hyprland-protocols-frozen"
+  cd ./hyprland-protocols-frozen
+       makepkg -s
+       sudo pacman -U *-frozen-* --overwrite "*"
+  cd ..
+    echo "Done - Install: 1 hyprland-protocols-frozen"
+
+# 2
+    echo "Install: 2 hyprutils-frozen"
+  cd ./hyprutils-frozen
+       makepkg -s
+       sudo pacman -U *-frozen-* --overwrite
+  cd ..
+    echo "Done - Install: 2 hyprutils-frozen"
+
+# 3
+    echo "Install: 3 hyprlang-frozen"
+  cd ./hyprlang-frozen
+       makepkg -s
+       sudo pacman -U *-frozen-* --overwrite
+  cd ..
+    echo "Done - Install: 3 hyprlang-frozen"
+
+# 4
+    echo "Install: 4 hyprwayland-scanner-frozen"
+  cd ./hyprwayland-scanner-frozen
+       makepkg -s
+       sudo pacman -U *-frozen-* --overwrite
+  cd ..
+    echo "Done - Install: 4 hyprwayland-scanner-frozen"
+
+# 5
+    echo "Install: 5 xdg-desktop-portal-hyprland-frozen"
+  cd ./xdg-desktop-portal-hyprland-frozen
+       makepkg -s
+       sudo pacman -U *-frozen-* --overwrite
+  cd ..
+    echo "Done - Install: 5 xdg-desktop-portal-hyprland-frozen"
+
+# 6
+    echo "Install: 6 aquamarine-frozen"
+  cd ./aquamarine-frozen
+       makepkg -s
+       sudo pacman -U *-frozen-* --overwrite
+  cd ..
+    echo "Done - Install: 6 aquamarine-frozen"
+
+# 7
+    echo "Install: 7 hyprgraphics-frozen"
+  cd ./hyprgraphics-frozen
+       makepkg -s
+       sudo pacman -U *-frozen-* --overwrite
+  cd ..
+    echo "Done - Install: 7 hyprgraphics-frozen"
+
+# 8
+    echo "Install: 8 hyprwire-frozen"
+  cd ./hyprwire-frozen
+       makepkg -s
+       sudo pacman -U *-frozen-* --overwrite
+  cd ..
+    echo "Done - Install: 8 hyprwire-frozen"
+
+# 9
+    echo "Install: 9 hyprtoolkit-frozen"
+  cd ./hyprtoolkit-frozen
+       makepkg -s
+       sudo pacman -U *-frozen-* --overwrite
+  cd ..
+    echo "Done - Install: 9 hyprtoolkit-frozen"
+
+# 10
+    echo "Install: 10 hyprcursor-frozen"
+  cd ./hyprcursor-frozen
+       makepkg -s
+       sudo pacman -U *-frozen-* --overwrite
+  cd ..
+    echo "Done - Install: 10 hyprcursor-frozen"
+
+# 11
+    echo "Install: 11 hyprland-qt-support-frozen"
+  cd ./hyprland-qt-support-frozen
+       makepkg -s
+       sudo pacman -U *-frozen-* --overwrite
+  cd ..
+    echo "Done - Install: 11 hyprland-qt-support-frozen"
+
+# 12
+    echo "Install: 12 hyprpolkitagent-frozen"
+  cd ./hyprpolkitagent-frozen
+       makepkg -s
+       sudo pacman -U *-frozen-* --overwrite
+  cd ..
+    echo "Done - Install: 12 hyprpolkitagent-frozen"
+
+# 13
+    echo "Install: 13 hypridle-frozen"
+  cd ./hypridle-frozen
+       makepkg -s
+       sudo pacman -U *-frozen-* --overwrite
+  cd ..
+    echo "Done - Install: 13 hypridle-frozen"
+
+# 14
+    echo "Install: 14 hyprlock-frozen"
+  cd ./hyprlock-frozen
+       makepkg -s
+       sudo pacman -U *-frozen-* --overwrite
+  cd ..       
+    echo "Done - Install: 14 hyprlock-frozen"
+
+# 15
+    echo "Install: 15 hyprland-guiutils-frozen"
+  cd ./hyprland-guiutils-frozen
+       makepkg -s
+       sudo pacman -U *-frozen-* --overwrite
+  cd ..
+    echo "Done - Install: 15 hyprland-guiutils-frozen"
+
+# 16
+    echo "Install: 16 hyprland-frozen"
+  cd ./hyprland-frozen
+       makepkg -s
+       sudo pacman -U *-frozen-* --overwrite
+  cd ..
+    echo "Done - Install: 16 hyprland-frozen"
+
+# 17
+    echo "Install: 17 hyprpicker-frozen"
+  cd ./hyprpicker-frozen
+       makepkg -s
+       sudo pacman -U *-frozen-* --overwrite
+  cd ..
+    echo "Done - Install: 17 hyprpicker-frozen"
+}
+
+
+# Main argument handling
+case "${1:-}" in
+    -h|--help)
+        HELP
+        ;;
+    -d)
+        PREPARE_DEPENDENCIES
+        ;;
+    -c)
+        GIT_CLONE
+        ;;
+    -i)
+        INSTALL
+        ;;
+    -a)
+        PREPARE_DEPENDENCIES
+        GIT_CLONE
+        INSTALL
+        ;;
+    *)
+        INFO
+        exit 1
+        ;;
+esac
