@@ -59,7 +59,7 @@ EOF
 
 PREPARE_DEPENDENCIES() {
    
-    sudo pacman -Syyu --noconfirm
+    sudo pacman -Syyu --overwrite "*"
     echo "Update done"
 
     sleep 0.5
