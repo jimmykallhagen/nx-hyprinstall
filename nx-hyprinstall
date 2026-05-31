@@ -251,10 +251,13 @@ sleep 1.5
 #==============#
 
 INSTALL() {
+# 0.
+          cd /tmp/hyprland-install
+
 # 1
     echo "Install: 1 hyprland-protocols-frozen"
   cd ./hyprland-protocols-frozen
-       makepkg -s
+       makepkg -sf
        sudo pacman -U *-frozen-* --overwrite "*"
   cd ..
     echo "Done - Install: 1 hyprland-protocols-frozen"
@@ -262,128 +265,127 @@ INSTALL() {
 # 2
     echo "Install: 2 hyprutils-frozen"
   cd ./hyprutils-frozen
-       makepkg -s
-       sudo pacman -U *-frozen-* --overwrite
+       makepkg -sf
+       sudo pacman -U *-frozen-* --overwrite "*"
   cd ..
     echo "Done - Install: 2 hyprutils-frozen"
 
 # 3
     echo "Install: 3 hyprlang-frozen"
   cd ./hyprlang-frozen
-       makepkg -s
-       sudo pacman -U *-frozen-* --overwrite
+       makepkg -sf
+       sudo pacman -U *-frozen-* --overwrite "*"
   cd ..
     echo "Done - Install: 3 hyprlang-frozen"
 
 # 4
     echo "Install: 4 hyprwayland-scanner-frozen"
-  cd ./hyprwayland-scanner-frozen
-       makepkg -s
-       sudo pacman -U *-frozen-* --overwrite
+       makepkg -sf
+       sudo pacman -U *-frozen-* --overwrite "*"
   cd ..
     echo "Done - Install: 4 hyprwayland-scanner-frozen"
 
 # 5
     echo "Install: 5 xdg-desktop-portal-hyprland-frozen"
   cd ./xdg-desktop-portal-hyprland-frozen
-       makepkg -s
-       sudo pacman -U *-frozen-* --overwrite
+       makepkg -sf
+       sudo pacman -U *-frozen-* --overwrite "*"
   cd ..
     echo "Done - Install: 5 xdg-desktop-portal-hyprland-frozen"
 
 # 6
     echo "Install: 6 aquamarine-frozen"
   cd ./aquamarine-frozen
-       makepkg -s
-       sudo pacman -U *-frozen-* --overwrite
+       makepkg -sf
+       sudo pacman -U *-frozen-* --overwrite "*"
   cd ..
     echo "Done - Install: 6 aquamarine-frozen"
 
 # 7
     echo "Install: 7 hyprgraphics-frozen"
   cd ./hyprgraphics-frozen
-       makepkg -s
-       sudo pacman -U *-frozen-* --overwrite
+       makepkg -sf
+       sudo pacman -U *-frozen-* --overwrite "*"
   cd ..
     echo "Done - Install: 7 hyprgraphics-frozen"
 
 # 8
     echo "Install: 8 hyprwire-frozen"
   cd ./hyprwire-frozen
-       makepkg -s
-       sudo pacman -U *-frozen-* --overwrite
+       makepkg -sf
+       sudo pacman -U *-frozen-* --overwrite "*"
   cd ..
     echo "Done - Install: 8 hyprwire-frozen"
 
 # 9
     echo "Install: 9 hyprtoolkit-frozen"
   cd ./hyprtoolkit-frozen
-       makepkg -s
-       sudo pacman -U *-frozen-* --overwrite
+       makepkg -sf
+       sudo pacman -U *-frozen-* --overwrite "*"
   cd ..
     echo "Done - Install: 9 hyprtoolkit-frozen"
 
 # 10
     echo "Install: 10 hyprcursor-frozen"
   cd ./hyprcursor-frozen
-       makepkg -s
-       sudo pacman -U *-frozen-* --overwrite
+       makepkg -sf
+       sudo pacman -U *-frozen-* --overwrite "*"
   cd ..
     echo "Done - Install: 10 hyprcursor-frozen"
 
 # 11
     echo "Install: 11 hyprland-qt-support-frozen"
   cd ./hyprland-qt-support-frozen
-       makepkg -s
-       sudo pacman -U *-frozen-* --overwrite
+       makepkg -sf
+       sudo pacman -U *-frozen-* --overwrite "*"
   cd ..
     echo "Done - Install: 11 hyprland-qt-support-frozen"
 
 # 12
     echo "Install: 12 hyprpolkitagent-frozen"
   cd ./hyprpolkitagent-frozen
-       makepkg -s
-       sudo pacman -U *-frozen-* --overwrite
+       makepkg -sf
+       sudo pacman -U *-frozen-* --overwrite "*"
   cd ..
     echo "Done - Install: 12 hyprpolkitagent-frozen"
 
 # 13
     echo "Install: 13 hypridle-frozen"
   cd ./hypridle-frozen
-       makepkg -s
-       sudo pacman -U *-frozen-* --overwrite
+       makepkg -sf
+       sudo pacman -U *-frozen-* --overwrite "*"
   cd ..
     echo "Done - Install: 13 hypridle-frozen"
 
 # 14
     echo "Install: 14 hyprlock-frozen"
   cd ./hyprlock-frozen
-       makepkg -s
-       sudo pacman -U *-frozen-* --overwrite
+       makepkg -sf
+       sudo pacman -U *-frozen-* --overwrite "*"
   cd ..       
     echo "Done - Install: 14 hyprlock-frozen"
 
 # 15
     echo "Install: 15 hyprland-guiutils-frozen"
   cd ./hyprland-guiutils-frozen
-       makepkg -s
-       sudo pacman -U *-frozen-* --overwrite
+       makepkg -sf
+       sudo pacman -U *-frozen-* --overwrite "*"
   cd ..
     echo "Done - Install: 15 hyprland-guiutils-frozen"
 
 # 16
     echo "Install: 16 hyprland-frozen"
   cd ./hyprland-frozen
-       makepkg -s
-       sudo pacman -U *-frozen-* --overwrite
+       makepkg -sf
+       sudo pacman -U *-frozen-* --overwrite "*"
   cd ..
     echo "Done - Install: 16 hyprland-frozen"
 
 # 17
     echo "Install: 17 hyprpicker-frozen"
   cd ./hyprpicker-frozen
-       makepkg -s
-       sudo pacman -U *-frozen-* --overwrite
+       makepkg -sf
+       sudo pacman -U *-frozen-* --overwrite "*"
   cd ..
     echo "Done - Install: 17 hyprpicker-frozen"
 }
