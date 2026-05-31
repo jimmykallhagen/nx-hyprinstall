@@ -70,7 +70,7 @@ PREPARE_DEPENDENCIES() {
         libinput mesa opengl-driver pixman pugixml seatd \
         systemd-libs wayland wayland-protocols \
         cmake git ninja libinih libpipewire \
-        mesa qt6-base qt6-wayland sdbus-cpp \
+        qt6-base qt6-wayland sdbus-cpp \
         xdg-desktop-portal scdoc cairo librsvg \
         libzip tomlplusplus file libgl \
         libjpeg libjxl libpng libwebp pango \
